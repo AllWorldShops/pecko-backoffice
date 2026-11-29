@@ -29,6 +29,7 @@ model User {
   moStatusLogs   MoStatusLog[]
   grValueLogs    GrValueLog[]
   shortageLogs   MaterialShortageLog[]
+  attendanceLogs AttendanceLog[]
 }
 
 model Customer {
@@ -206,6 +207,24 @@ model MaterialShortageLog {
   success      Boolean  @default(true)
   error        String?
   createdAt    DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+// One row per Production Team Attendance conversion.
+model AttendanceLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  username    String
+  filename    String
+  employees   Int      @default(0)
+  days        Int      @default(0) // dates covered by the file
+  periodFrom  String?  // YYYY-MM-DD
+  periodTo    String?
+  notes       Int      @default(0)
+  success     Boolean  @default(true)
+  error       String?
+  createdAt   DateTime @default(now())
 
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 }

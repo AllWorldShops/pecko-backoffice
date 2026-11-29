@@ -15,6 +15,7 @@ import {
   ClipboardList,
   Receipt,
   PackageX,
+  Clock,
 } from 'lucide-react'
 
 // Sidebar is a tree: top-level menus > optional sub-groups > leaf items (`to`).
@@ -49,6 +50,13 @@ export const NAV_TREE = [
         children: [
           { label: 'Dashboard', labelKey: 'nav.dashboard', to: '/pm/material-shortage/dashboard', icon: LayoutDashboard, adminOnly: true },
           { label: 'Report', labelKey: 'nav.reportLeaf', to: '/pm/material-shortage', icon: PackageX },
+        ],
+      },
+      {
+        label: 'Production Team Attendance', labelKey: 'nav.attendance',
+        children: [
+          { label: 'Dashboard', labelKey: 'nav.dashboard', to: '/pm/attendance/dashboard', icon: LayoutDashboard, adminOnly: true },
+          { label: 'Report', labelKey: 'nav.reportLeaf', to: '/pm/attendance', icon: Clock },
         ],
       },
     ],

@@ -24,6 +24,7 @@ import partSourcingRouter from './routes/partSourcing.js'
 import moStatusRouter from './routes/moStatus.js'
 import grValueRouter from './routes/grValue.js'
 import materialShortageRouter from './routes/materialShortage.js'
+import attendanceRouter from './routes/attendance.js'
 import { startRfqScheduler } from './services/rfqGraphSync.js'
 
 const app = express()
@@ -52,6 +53,7 @@ app.use('/api/part-sourcing', partSourcingRouter)
 app.use('/api/mo-status', moStatusRouter)
 app.use('/api/gr-value', grValueRouter)
 app.use('/api/material-shortage', materialShortageRouter)
+app.use('/api/attendance', attendanceRouter)
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }))
 
