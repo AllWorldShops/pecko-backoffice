@@ -24,6 +24,8 @@ import MaterialShortage from '@/pages/pm/MaterialShortage'
 import MaterialShortageDashboard from '@/pages/pm/MaterialShortageDashboard'
 import Attendance from '@/pages/pm/Attendance'
 import AttendanceDashboard from '@/pages/pm/AttendanceDashboard'
+import BomChecker from '@/pages/pei/BomChecker'
+import BomCheckerDashboard from '@/pages/pei/BomCheckerDashboard'
 import SourceRawMaterialsDashboard from '@/pages/source-raw-materials/Dashboard'
 import SourceRawMaterialsSearch from '@/pages/source-raw-materials/Search'
 import api from '@/lib/api'
@@ -58,6 +60,12 @@ export default function App() {
         <Route element={<AppShell />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/convert" element={<Convert />} />
+          <Route element={<CompanyRoute company="PEI" />}>
+            <Route path="/pei/bom-checker" element={<BomChecker />} />
+            <Route element={<AdminRoute />}>
+              <Route path="/pei/bom-checker/dashboard" element={<BomCheckerDashboard />} />
+            </Route>
+          </Route>
           <Route element={<CompanyRoute company="PM" />}>
             <Route path="/pm/rfq-dashboard" element={<RfqDashboard />} />
             <Route path="/pm/mo-status" element={<MoStatus />} />

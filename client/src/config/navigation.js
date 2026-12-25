@@ -16,6 +16,7 @@ import {
   Receipt,
   PackageX,
   Clock,
+  ClipboardCheck,
 } from 'lucide-react'
 
 // Sidebar is a tree: top-level menus > optional sub-groups > leaf items (`to`).
@@ -25,7 +26,19 @@ import {
 // `label` is kept stable (React key + expand-state); `labelKey` is the i18n key
 // the Sidebar renders (falling back to `label` for untranslated nodes like PEI/PM/PKS).
 export const NAV_TREE = [
-  { label: 'PEI', company: 'PEI' },
+  {
+    label: 'PEI',
+    company: 'PEI',
+    children: [
+      {
+        label: 'BOM Checker', labelKey: 'nav.bomChecker',
+        children: [
+          { label: 'Dashboard', labelKey: 'nav.dashboard', to: '/pei/bom-checker/dashboard', icon: LayoutDashboard, adminOnly: true },
+          { label: 'Check BOM', labelKey: 'nav.checkBomLeaf', to: '/pei/bom-checker', icon: ClipboardCheck },
+        ],
+      },
+    ],
+  },
   {
     label: 'PM',
     company: 'PM',

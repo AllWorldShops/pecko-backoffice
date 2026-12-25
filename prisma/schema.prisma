@@ -30,6 +30,7 @@ model User {
   grValueLogs    GrValueLog[]
   shortageLogs   MaterialShortageLog[]
   attendanceLogs AttendanceLog[]
+  bomCheckLogs   BomCheckLog[]
 }
 
 model Customer {
@@ -225,6 +226,24 @@ model AttendanceLog {
   success     Boolean  @default(true)
   error       String?
   createdAt   DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+// One row per BOM Checker run (downloads of the corrected file re-post the files and are not logged).
+model BomCheckLog {
+  id            String   @id @default(cuid())
+  userId        String?
+  username      String
+  product       String   @default("") // customer part number checked
+  peckoFile     String
+  customerFile  String
+  drawingFile   String
+  discrepancies Int      @default(0)
+  reviews       Int      @default(0)
+  success       Boolean  @default(true)
+  error         String?
+  createdAt     DateTime @default(now())
 
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 }

@@ -42,6 +42,17 @@ export const largeImportUpload = multer({
   fileFilter: importFileFilter,
 })
 
+// BOM Checker: two Excel files and the customer's drawing (PDF)
+export const bomCheckUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 20 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const wanted = file.fieldname === 'drawing' ? ['.pdf'] : ['.xlsx', '.xls']
+    if (wanted.includes(path.extname(file.originalname).toLowerCase())) cb(null, true)
+    else cb(new Error(`Unsupported file type. ${file.originalname} should be a ${wanted.join(' or ')} file.`))
+  },
+})
+
 const uploadDir = process.env.UPLOAD_DIR || './uploads'
 mkdirSync(uploadDir, { recursive: true })
 
